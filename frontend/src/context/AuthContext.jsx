@@ -1,0 +1,42 @@
+import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { getMe, logout as apiLogout } from "../lib/api";
+
+const AuthContext = createContext(null);
+export const useAuth = () => useContext(AuthContext);
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const checkAuth = useCallback(async () => {
+    try {
+      const res = await getMe();
+      setUser(res.data);
+    } catch {
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    // CRITICAL: If returning from OAuth callback, skip the /me check.
+    // AuthCallback will exchange the session_id and establish the session first.
+    if (window.location.hash?.includes("session_id=")) {
+      setLoading(false);
+      return;
+    }
+    checkAuth();
+  }, [checkAuth]);
+
+  const logout = async () => {
+    try { await apiLogout(); } catch { /* ignore */ }
+    setUser(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, loading, setUser, checkAuth, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}

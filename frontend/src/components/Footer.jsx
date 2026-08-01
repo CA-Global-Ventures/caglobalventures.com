@@ -31,7 +31,7 @@ export default function Footer() {
           <div>
             <h4 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">Explore</h4>
             <ul className="mt-5 space-y-3 text-sm text-[#A7B6CC]">
-              {[["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/contact", "Contact"]].map(([to, l]) => (
+              {[["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
                 <li key={to}><Link to={to} className="transition-colors hover:text-white">{l}</Link></li>
               ))}
             </ul>
@@ -49,7 +49,10 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-[#7E90AD] md:flex-row md:items-center md:justify-between">
           <p>© 2026 CA Ventures AB. All Rights Reserved.</p>
-          <Link to="/legal" className="transition-colors hover:text-white">Privacy & Terms</Link>
+          <div className="flex items-center gap-5">
+            <Link to="/legal" className="transition-colors hover:text-white">Privacy & Terms</Link>
+            <Link to="/admin" className="transition-colors hover:text-white">Admin</Link>
+          </div>
         </div>
       </div>
     </footer>
