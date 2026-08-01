@@ -6,6 +6,7 @@ import {
   HeartHandshake, MessageSquare, BadgeCheck, Handshake, Globe, LifeBuoy, Target, Compass,
 } from "lucide-react";
 import PageMeta from "../components/PageMeta";
+import PartnersSection from "../components/PartnersSection";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
 import { Kicker, PrimaryButton, SecondaryButton } from "../components/ui-kit";
 import { COMPANY, HERO, SERVICES, WHY, VISION, MISSION, IMG } from "../lib/data";
@@ -194,6 +195,7 @@ export default function Home() {
       <ServicesPreview />
       <WhyChoose />
       <VisionMission />
+      <PartnersSection />
       <CTA />
     </div>
   );

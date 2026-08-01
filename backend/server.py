@@ -284,10 +284,13 @@ def _serialize_media(doc):
 
 
 @api_router.post("/media/upload")
-async def upload_media(file: UploadFile = File(...), title: str = Form(""), admin=Depends(require_admin)):
+async def upload_media(file: UploadFile = File(...), title: str = Form(""), context: str = Form("gallery"), admin=Depends(require_admin)):
     ext = file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else "bin"
     content_type = file.content_type or MIME_TYPES.get(ext, "application/octet-stream")
-    category = "image" if content_type.startswith("image/") else "document"
+    if context == "logo":
+        category = "logo"
+    else:
+        category = "image" if content_type.startswith("image/") else "document"
     media_id = str(uuid.uuid4())
     path = f"{APP_NAME}/uploads/{media_id}.{ext}"
     data = await file.read()
@@ -319,7 +322,7 @@ async def list_gallery():
 
 @api_router.get("/media/all", response_model=List[MediaOut])
 async def list_all_media(admin=Depends(require_admin)):
-    docs = await db.media.find({"is_deleted": False}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    docs = await db.media.find({"category": {"$in": ["image", "document"]}, "is_deleted": False}, {"_id": 0}).sort("created_at", -1).to_list(1000)
     return [_serialize_media(d) for d in docs]
 
 
@@ -337,12 +340,86 @@ async def serve_file(media_id: str, request: Request, authorization: Optional[st
     if not record:
         raise HTTPException(status_code=404, detail="File not found")
     # Images are public (gallery). Documents require admin.
-    if record["category"] != "image":
+    # Images and partner logos are public. Documents require admin.
+    if record["category"] not in ("image", "logo"):
         user = await get_current_user(request, authorization)
         if not user or user.get("email", "").strip().lower() != ADMIN_EMAIL:
             raise HTTPException(status_code=403, detail="Admin access only")
     data, content_type = get_object(record["storage_path"])
     return Response(content=data, media_type=record.get("content_type", content_type))
+
+
+# ---------- Partner routes ----------
+class PartnerIn(BaseModel):
+    name: str
+    country: Optional[str] = ""
+    industry: Optional[str] = ""
+    description: Optional[str] = ""
+    website: Optional[str] = ""
+    logo_media_id: Optional[str] = None
+    featured: bool = False
+    order: Optional[int] = None
+
+
+def _serialize_partner(doc):
+    return {
+        "id": doc["id"], "name": doc["name"], "country": doc.get("country", ""),
+        "industry": doc.get("industry", ""), "description": doc.get("description", ""),
+        "website": doc.get("website", ""), "logo_media_id": doc.get("logo_media_id"),
+        "featured": doc.get("featured", False), "order": doc.get("order", 0),
+    }
+
+
+@api_router.get("/partners")
+async def list_partners():
+    docs = await db.partners.find({"is_deleted": False}, {"_id": 0}).sort([("order", 1), ("created_at", 1)]).to_list(500)
+    return [_serialize_partner(d) for d in docs]
+
+
+@api_router.post("/partners")
+async def create_partner(payload: PartnerIn, admin=Depends(require_admin)):
+    order = payload.order
+    if order is None:
+        last = await db.partners.find({"is_deleted": False}, {"order": 1, "_id": 0}).sort("order", -1).limit(1).to_list(1)
+        order = (last[0]["order"] + 1) if last else 0
+    doc = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name, "country": payload.country, "industry": payload.industry,
+        "description": payload.description, "website": payload.website,
+        "logo_media_id": payload.logo_media_id, "featured": payload.featured,
+        "order": order, "is_deleted": False, "created_at": now_iso(),
+    }
+    await db.partners.insert_one(dict(doc))
+    return _serialize_partner(doc)
+
+
+@api_router.put("/partners/{partner_id}")
+async def update_partner(partner_id: str, payload: PartnerIn, admin=Depends(require_admin)):
+    update = {k: v for k, v in payload.model_dump().items() if v is not None}
+    res = await db.partners.update_one({"id": partner_id, "is_deleted": False}, {"$set": update})
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Partner not found")
+    doc = await db.partners.find_one({"id": partner_id}, {"_id": 0})
+    return _serialize_partner(doc)
+
+
+@api_router.delete("/partners/{partner_id}")
+async def delete_partner(partner_id: str, admin=Depends(require_admin)):
+    res = await db.partners.update_one({"id": partner_id}, {"$set": {"is_deleted": True}})
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Partner not found")
+    return {"ok": True}
+
+
+class ReorderIn(BaseModel):
+    ids: List[str]
+
+
+@api_router.post("/partners/reorder")
+async def reorder_partners(payload: ReorderIn, admin=Depends(require_admin)):
+    for idx, pid in enumerate(payload.ids):
+        await db.partners.update_one({"id": pid}, {"$set": {"order": idx}})
+    return {"ok": True}
 
 
 app.include_router(api_router)

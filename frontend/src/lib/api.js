@@ -22,3 +22,10 @@ export const listAllMedia = () => http.get("/media/all");
 export const uploadMedia = (formData) => http.post("/media/upload", formData);
 export const deleteMedia = (id) => http.delete(`/media/${id}`);
 export const fileUrl = (id) => `${API}/files/${id}`;
+
+// Partners
+export const listPartners = () => http.get("/partners");
+export const createPartner = (data) => http.post("/partners", data);
+export const updatePartner = (id, data) => http.put(`/partners/${id}`, data);
+export const deletePartner = (id) => http.delete(`/partners/${id}`);
+export const reorderPartners = (ids) => http.post("/partners/reorder", { ids });

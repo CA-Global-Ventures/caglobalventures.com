@@ -6,6 +6,7 @@ import {
 import PageMeta from "../components/PageMeta";
 import { useAuth } from "../context/AuthContext";
 import { listAllMedia, uploadMedia, deleteMedia, fileUrl } from "../lib/api";
+import AdminPartners from "../components/AdminPartners";
 
 function LoginScreen() {
   const signIn = () => {
@@ -193,6 +194,8 @@ function Dashboard({ user, onLogout }) {
             </div>
           )}
         </div>
+
+        <AdminPartners />
       </div>
     </div>
   );
