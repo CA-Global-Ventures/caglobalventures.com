@@ -1,0 +1,83 @@
+{
+  "theme": "dark",
+  "typography": {
+    "headings": "Cabinet Grotesk",
+    "editorial": "Cormorant Garamond",
+    "body": "Satoshi",
+    "rules": "H1: text-5xl to text-6xl+ (fluid), tracking-tight. H2: text-3xl to text-4xl. Use Cormorant Garamond italicized for editorial accents, quotes, and the numbered manifesto. Do NOT use Inter for headings."
+  },
+  "colors": {
+    "background": "#0A1128",
+    "surface": "#111A38",
+    "primary": "#C5A059",
+    "primary_hover": "#D4AF37",
+    "text_primary": "#F8F9FA",
+    "text_secondary": "#A0AABF",
+    "border": "#1F2C4E"
+  },
+  "visual_enhancers": {
+    "surfaces": "Crystal Glass for sticky headers (backdrop-blur-xl bg-[#0A1128]/80 border-b border-[#1F2C4E]/50). Solid backgrounds with 1px borders for cards. NEVER use pure transparent overlays behind text.",
+    "textures": "Subtle noise/grain overlay (opacity 2-3%) across the entire site to eliminate digital flatness and add cinematic depth.",
+    "hover_states": "Hover states MUST have explicitly higher contrast. Cards slightly lift (-translate-y-1) with a soft shadow. Always set explicitly (e.g., hover:text-white).",
+    "borders": "Use 1px subtle borders on cards (border-[#1F2C4E])."
+  },
+  "layouts": {
+    "grids": "Use the TETRIS Bento grid for the 4 service lines (Wholesale, Import/Export, Photography, Driving Instruction). Mix col-span-full, col-span-4, col-span-8. Prioritize asymmetry and tension.",
+    "spacing": "Generous spacing. Use py-24 and py-32 for section breaks. Containers with borders MUST have internal padding (p-8 or p-12) to prevent content collision.",
+    "hero": "Kinetic hero with a signature on-load moment. Use Framer Motion for masked line-by-line reveal of the tagline ('Connecting Markets, Delivering Quality')."
+  },
+  "motion": {
+    "scroll": "MUST use Lenis for smooth momentum scrolling. This is critical for the premium Awwwards feel.",
+    "animations": "Line-by-line reveal for hero H1. Subtle parallax on hero image. Slow editorial marquee for partners/trust badges. Staggered fade-up for bento grids.",
+    "accessibility": "Respect prefers-reduced-motion for users who need it."
+  },
+  "components": {
+    "buttons": "Sharp rectangular or slightly rounded corners. Primary button: bg-[#C5A059] text-black hover:bg-[#D4AF37]. Includes subtle scale on click.",
+    "forms": "Use Shadcn customized inputs. Dark background inputs, gold focus ring for 'Get a Quote' section.",
+    "cards": "Flat background, 1px subtle border, no shadow by default. Hover adds shadow and slight lift.",
+    "navigation": "Sticky header with backdrop-blur. Text-based Logo + links + CTA. NO fully transparent headers."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1496347326319-2935d381b307?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwzfHxjYXJnbyUyMHNoaXAlMjBvY2VhbiUyMHN1bnNldHxlbnwwfHx8fDE3ODU1OTE5MDF8MA&ixlib=rb-4.1.0&q=85",
+        "category": "hero or import-export",
+        "description": "Cargo ship at sunset. Use with bg-black/40 overlay to ensure text contrast."
+      },
+      {
+        "url": "https://images.pexels.com/photos/134469/pexels-photo-134469.jpeg",
+        "category": "photography-service",
+        "description": "Well-equipped photography studio setup."
+      },
+      {
+        "url": "https://images.pexels.com/photos/104371/pexels-photo-104371.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "driving-instruction",
+        "description": "Driving a luxury car for the instruction module."
+      }
+    ],
+    "treatment": "Use clipped frames, spotlight effects on product photography. Maximum mobile height 80vh. Hero image max overlay opacity bg-black/50."
+  },
+  "3d_libraries": {
+    "recommendation": "Framer Motion 3D or React Spring Parallax",
+    "usage": "Use for the subtle parallax hero moment. Do not overwhelm the page; keep it highly performant."
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 ratio. NEVER use grey-on-grey. Text over images MUST have text-shadow or an appropriate gradient overlay.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., data-testid='submit-quote-btn')."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Break the mold. Avoid generic centered layouts and simplistic gradients.",
+    "Dark colors look good independently. DO NOT use dark colors as gradients.",
+    "Create depth through layered design elements and z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for sticky navs and floating elements.",
+    "MUST NOT apply universal transition (`transition: all`). Target specific properties.",
+    "MUST NOT center align the app container (`.App { text-align: center; }`). Keep text natural left-aligned where appropriate.",
+    "Every interaction needs micro-animations (hover states, transitions). Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, custom cursors, selection states, and loading animations are MANDATORY for the 'Awwwards' feel.",
+    "Use Phosphor icons or Lucide. Install via yarn add @phosphor-icons/react or lucide-react.",
+    "NEVER use placeholder text for logos. Use the provided images or CSS-styled text.",
+    "Use `sonner` for toasts. Sonner component is located at `/app/frontend/src/components/ui/sonner.js`."
+  ],
+  "instructions_to_main_agent": "Build a multi-page Awwwards-level marketing site using React, Tailwind CSS, and Shadcn (heavily customized). IMPORTANT: Use .js and .jsx files (not .tsx) as per the project environment. Implement the following critical sections: Kinetic hero with masked line-by-line reveal, 4 distinct service bento grid components (Wholesale, Import/Export, Photography, Driving), a numbered manifesto chapter, a slow editorial marquee (using react-fast-marquee), trust badges, and an interactive map. Prioritize Framer Motion and Lenis for momentum scrolling. Ensure the 'Get a Quote' form and Cookie banner are fully built. Validate all accessibility contrast ratios. Follow the provided Navy and Gold palette closely."
+}
