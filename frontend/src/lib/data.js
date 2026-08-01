@@ -1,7 +1,7 @@
 // Central content for CA Ventures — a newly established company. Honest, no fabricated claims.
 
 export const COMPANY = {
-  name: "CA Ventures",
+  name: "CA Ventures AB",
   tagline: "Building Global Business Connections from Sweden",
   country: "Sweden",
   phone: "+46 793 368 095",

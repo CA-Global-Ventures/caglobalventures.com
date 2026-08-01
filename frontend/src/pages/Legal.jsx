@@ -8,7 +8,7 @@ const SECTIONS = [
     id: "terms",
     title: "Terms & Conditions",
     body: [
-      "Welcome to CA Ventures. By using this website you agree to these terms. We are a newly established company based in Sweden, and the information on this site is provided in good faith to introduce our company and services.",
+      "Welcome to CA Ventures AB. By using this website you agree to these terms. We are a newly established company based in Sweden, and the information on this site is provided in good faith to introduce our company and services.",
       "Any enquiry submitted through this website does not create a binding contract. Services and arrangements are agreed separately in writing on a case-by-case basis.",
       "We may update these terms as our company grows. The latest version will always be available on this page.",
     ],
@@ -65,7 +65,7 @@ export default function Legal() {
               {section.body.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="mt-10 border-t border-[#E4E9F2] pt-6 text-sm text-[#5B6B84]">
-              CA Ventures · {COMPANY.address.line1}, {COMPANY.address.line2}, {COMPANY.address.line3}
+              {COMPANY.name} · {COMPANY.address.line1}, {COMPANY.address.line2}, {COMPANY.address.line3}
             </div>
           </div>
         </div>
