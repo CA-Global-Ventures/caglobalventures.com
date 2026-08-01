@@ -9,14 +9,6 @@ import CookieBanner from "@/components/CookieBanner";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
-import ServiceDetail from "@/pages/ServiceDetail";
-import ImportExport from "@/pages/ImportExport";
-import Locations from "@/pages/Locations";
-import Quote from "@/pages/Quote";
-import Gallery from "@/pages/Gallery";
-import Testimonials from "@/pages/Testimonials";
-import Blog from "@/pages/Blog";
-import FAQ from "@/pages/FAQ";
 import Contact from "@/pages/Contact";
 import Legal from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
@@ -24,7 +16,6 @@ import NotFound from "@/pages/NotFound";
 function App() {
   return (
     <div className="App">
-      <div className="grain-overlay" aria-hidden="true" />
       <BrowserRouter>
         <SmoothScroll>
           <Navbar />
@@ -33,14 +24,6 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
-              <Route path="/services/:slug" element={<ServiceDetail />} />
-              <Route path="/import-export" element={<ImportExport />} />
-              <Route path="/locations" element={<Locations />} />
-              <Route path="/quote" element={<Quote />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/testimonials" element={<Testimonials />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/faq" element={<FAQ />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/legal" element={<Legal />} />
               <Route path="*" element={<NotFound />} />
@@ -50,10 +33,8 @@ function App() {
           <CookieBanner />
           <Toaster
             position="bottom-right"
-            theme="dark"
-            toastOptions={{
-              style: { background: "#111A38", border: "1px solid #1F2C4E", color: "#F8F9FA" },
-            }}
+            theme="light"
+            toastOptions={{ style: { background: "#fff", border: "1px solid #E4E9F2", color: "#0A2540" } }}
           />
         </SmoothScroll>
       </BrowserRouter>

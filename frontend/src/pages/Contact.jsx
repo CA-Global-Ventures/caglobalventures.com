@@ -1,72 +1,98 @@
-import { MapPin, Phone, Mail, MessageCircle, Clock, Linkedin, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
 import PageMeta from "../components/PageMeta";
 import LeadForm from "../components/LeadForm";
 import { Reveal } from "../components/Reveal";
 import { PageHero, Kicker } from "../components/ui-kit";
-import { COMPANY, IMG } from "../lib/data";
+import { COMPANY } from "../lib/data";
 
 export default function Contact() {
-  const details = [
-    { icon: MapPin, label: "Address", value: COMPANY.address },
-    { icon: Phone, label: "Phone", value: COMPANY.phone, href: `tel:${COMPANY.phone.replace(/\s/g, "")}` },
-    { icon: MessageCircle, label: "WhatsApp Business", value: COMPANY.whatsapp, href: `https://wa.me/${COMPANY.whatsapp.replace(/[^0-9]/g, "")}` },
-    { icon: Mail, label: "Email", value: COMPANY.email, href: `mailto:${COMPANY.email}` },
+  const phoneTel = `tel:${COMPANY.phone.replace(/\s/g, "")}`;
+  const mailTo = `mailto:${COMPANY.email}`;
+  const whatsapp = `https://wa.me/${COMPANY.phoneDigits}`;
+  const mapsQuery = encodeURIComponent(`${COMPANY.address.line1}, ${COMPANY.address.line2}, ${COMPANY.address.line3}`);
+
+  const actions = [
+    { label: "Call", icon: Phone, href: phoneTel, testid: "contact-call-btn" },
+    { label: "Email", icon: Mail, href: mailTo, testid: "contact-email-btn" },
+    { label: "WhatsApp", icon: MessageCircle, href: whatsapp, testid: "contact-whatsapp-btn" },
   ];
 
   return (
     <div data-testid="contact-page">
-      <PageMeta title="Contact — CA Ventures" description="Get in touch with CA Ventures. Contact form, phone, WhatsApp Business, and email for international clients across time zones." />
+      <PageMeta
+        title="Contact — CA Ventures"
+        description="Contact CA Ventures in Södertälje, Sweden. Phone +46 793 368 095, email mr.chandanbn@gmail.com. Send us a message and we'll be in touch."
+      />
       <PageHero
         kicker="Contact Us"
-        title="Let's talk trade."
-        subtitle="Reach us by form, phone, or WhatsApp. We cover international time zones and aim to reply within one business day."
-        image={IMG.stockholm}
+        title="We'd love to hear from you."
+        subtitle="Whether it's an inquiry, a partnership idea, or a simple hello — reach out and we'll respond as soon as we can."
       />
 
-      <section className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+      <section className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <Kicker>Get in touch</Kicker>
-            <h2 className="font-display mt-5 text-3xl font-bold text-white md:text-4xl">We're here to help.</h2>
+            <h2 className="font-display mt-4 text-2xl font-bold text-[#0A2540] md:text-3xl">Contact details</h2>
 
-            <div className="mt-10 space-y-4">
-              {details.map((d) => {
-                const Inner = (
-                  <div className="flex items-start gap-4 rounded-lg border border-[#1F2C4E] bg-[#111A38] p-5 transition-colors duration-300 hover:border-[#C5A059]">
-                    <d.icon className="mt-1 h-5 w-5 shrink-0 text-[#C5A059]" />
-                    <div>
-                      <div className="text-xs uppercase tracking-wider text-[#A0AABF]">{d.label}</div>
-                      <div className="font-display font-bold text-white">{d.value}</div>
-                    </div>
-                  </div>
-                );
-                return d.href ? (
-                  <a key={d.label} href={d.href} target="_blank" rel="noreferrer" className="block" data-testid={`contact-${d.label.toLowerCase().split(" ")[0]}`}>{Inner}</a>
-                ) : (
-                  <div key={d.label} data-testid={`contact-${d.label.toLowerCase()}`}>{Inner}</div>
-                );
-              })}
+            <div className="mt-8 space-y-4">
+              <a href={phoneTel} className="flex items-start gap-4 rounded-2xl border border-[#E4E9F2] bg-white p-5 transition-colors duration-300 hover:border-[#1D4ED8]" data-testid="contact-phone">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" />
+                <div><div className="text-xs uppercase tracking-wider text-[#5B6B84]">Phone</div><div className="font-display font-bold text-[#0A2540]">{COMPANY.phone}</div></div>
+              </a>
+              <a href={mailTo} className="flex items-start gap-4 rounded-2xl border border-[#E4E9F2] bg-white p-5 transition-colors duration-300 hover:border-[#1D4ED8]" data-testid="contact-email">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" />
+                <div><div className="text-xs uppercase tracking-wider text-[#5B6B84]">Email</div><div className="font-display font-bold text-[#0A2540] break-all">{COMPANY.email}</div></div>
+              </a>
+              <div className="flex items-start gap-4 rounded-2xl border border-[#E4E9F2] bg-white p-5" data-testid="contact-address">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" />
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-[#5B6B84]">Address</div>
+                  <div className="font-display font-bold text-[#0A2540]">{COMPANY.address.line1}</div>
+                  <div className="text-sm text-[#5B6B84]">{COMPANY.address.line2}</div>
+                  <div className="text-sm text-[#5B6B84]">{COMPANY.address.line3}</div>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-6 flex items-center gap-3 rounded-lg border border-[#C5A059]/40 bg-[#111A38] p-5">
-              <Clock className="h-5 w-5 text-[#C5A059]" />
-              <p className="text-sm text-[#A0AABF]">Support hours: <span className="text-white">Mon–Fri, 08:00–18:00 CET</span> — with async cover for global time zones.</p>
-            </div>
-
-            <div className="mt-6 flex gap-3">
-              {[["linkedin", Linkedin], ["instagram", Instagram], ["facebook", Facebook]].map(([k, Icon]) => (
-                <a key={k} href={COMPANY.socials[k]} target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-sm border border-[#1F2C4E] text-[#A0AABF] transition-colors hover:border-[#C5A059] hover:text-[#C5A059]">
-                  <Icon className="h-4 w-4" />
+            <div className="mt-5 grid grid-cols-3 gap-3">
+              {actions.map((a) => (
+                <a
+                  key={a.label}
+                  href={a.href}
+                  target={a.label === "WhatsApp" ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="flex flex-col items-center gap-2 rounded-2xl bg-[#1D4ED8] px-3 py-4 font-display text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#1E40AF] active:scale-[0.98]"
+                  data-testid={a.testid}
+                >
+                  <a.icon className="h-5 w-5" /> {a.label}
                 </a>
               ))}
+            </div>
+
+            <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[#E4E9F2] bg-[#F5F8FC] p-5">
+              <Clock className="h-5 w-5 shrink-0 text-[#1D4ED8]" />
+              <p className="text-sm text-[#5B6B84]">We aim to reply to every message personally, across time zones.</p>
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#E4E9F2]" data-testid="contact-map">
+              <iframe
+                title="CA Ventures location"
+                width="100%"
+                height="260"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src={`https://maps.google.com/maps?q=${mapsQuery}&output=embed`}
+              />
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="rounded-lg border border-[#1F2C4E] bg-[#111A38] p-8 md:p-10">
-              <h3 className="font-display text-2xl font-bold text-white">Send a message</h3>
-              <p className="mt-2 text-sm text-[#A0AABF]">Fields marked * are required.</p>
-              <div className="mt-8"><LeadForm variant="contact" /></div>
+            <div className="rounded-3xl border border-[#E4E9F2] bg-white p-8 card-shadow md:p-10">
+              <h3 className="font-display text-2xl font-bold text-[#0A2540]">Send us a message</h3>
+              <p className="mt-2 text-sm text-[#5B6B84]">Fields marked * are required.</p>
+              <div className="mt-8"><LeadForm /></div>
             </div>
           </Reveal>
         </div>

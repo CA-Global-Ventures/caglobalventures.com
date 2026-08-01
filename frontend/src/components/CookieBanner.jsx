@@ -26,28 +26,27 @@ export default function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 60 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-4 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 rounded-lg border border-[#1F2C4E] bg-[#111A38]/95 p-5 backdrop-blur-xl md:bottom-6 md:p-6"
+          className="fixed bottom-4 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 rounded-2xl border border-[#E4E9F2] bg-white p-5 card-shadow-hover md:bottom-6 md:p-6"
           data-testid="cookie-banner"
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center">
             <div className="flex items-start gap-3">
-              <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-[#C5A059]" />
-              <p className="text-sm text-[#A0AABF]">
-                We use cookies to enhance your experience and analyse traffic, in line with GDPR.
-                You can accept all or keep only essential cookies.
+              <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-[#1D4ED8]" />
+              <p className="text-sm text-[#5B6B84]">
+                We use cookies to improve your experience, in line with GDPR. You can accept all or keep only essential cookies.
               </p>
             </div>
             <div className="flex shrink-0 gap-3">
               <button
                 onClick={() => decide("essential")}
-                className="rounded-sm border border-[#1F2C4E] px-4 py-2 text-sm text-[#A0AABF] transition-colors hover:text-white"
+                className="rounded-full border border-[#E4E9F2] px-4 py-2 text-sm text-[#5B6B84] transition-colors hover:text-[#0A2540]"
                 data-testid="cookie-essential-btn"
               >
                 Essential only
               </button>
               <button
                 onClick={() => decide("all")}
-                className="rounded-sm bg-[#C5A059] px-5 py-2 font-display text-sm font-bold text-[#0A1128] transition-colors hover:bg-[#D4AF37] active:scale-[0.97]"
+                className="rounded-full bg-[#1D4ED8] px-5 py-2 font-display text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] active:scale-[0.97]"
                 data-testid="cookie-accept-btn"
               >
                 Accept all

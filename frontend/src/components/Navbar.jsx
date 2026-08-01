@@ -4,12 +4,9 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const LINKS = [
+  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/import-export", label: "Import / Export" },
-  { to: "/locations", label: "Locations" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/blog", label: "Insights" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -19,7 +16,7 @@ export default function Navbar() {
   const loc = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,29 +26,29 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-500 ${
-        scrolled ? "border-b border-[#1F2C4E]/60 bg-[#0A1128]/85 backdrop-blur-xl py-3" : "border-b border-transparent py-5"
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-400 ${
+        scrolled ? "bg-white/90 py-3 shadow-[0_1px_0_0_#E4E9F2] backdrop-blur-lg" : "bg-transparent py-5"
       }`}
       data-testid="navbar"
     >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 md:px-10">
-        <Link to="/" className="group flex items-baseline gap-2" data-testid="logo-link">
-          <span className="font-display text-2xl font-extrabold tracking-tight text-[#F8F9FA]">
-            CA<span className="text-[#C5A059]">.</span>Ventures
-          </span>
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 md:px-8">
+        <Link to="/" className="flex items-baseline gap-0.5" data-testid="logo-link">
+          <span className="font-display text-xl font-bold tracking-tight text-[#0A2540]">CA Ventures</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-9 md:flex">
           {LINKS.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
+              end={l.to === "/"}
               className={({ isActive }) =>
-                `link-underline font-body text-sm tracking-wide transition-colors duration-300 ${
-                  isActive ? "text-[#C5A059]" : "text-[#A0AABF] hover:text-white"
+                `link-underline font-body text-sm font-medium transition-colors duration-300 ${
+                  isActive ? "text-[#1D4ED8]" : "text-[#5B6B84] hover:text-[#0A2540]"
                 }`
               }
-              data-testid={`nav-${l.label.toLowerCase().replace(/[^a-z]/g, "")}`}
+              data-testid={`nav-${l.label.toLowerCase()}`}
             >
               {l.label}
             </NavLink>
@@ -60,15 +57,15 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <Link
-            to="/quote"
-            className="hidden rounded-sm bg-[#C5A059] px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wider text-[#0A1128] transition-colors duration-300 hover:bg-[#D4AF37] sm:inline-block active:scale-[0.97]"
-            data-testid="nav-quote-btn"
+            to="/contact"
+            className="hidden rounded-full bg-[#1D4ED8] px-5 py-2.5 font-display text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#1E40AF] active:scale-[0.97] sm:inline-block"
+            data-testid="nav-contact-btn"
           >
-            Get a Quote
+            Contact Us
           </Link>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="text-white lg:hidden"
+            className="text-[#0A2540] md:hidden"
             aria-label="Toggle menu"
             data-testid="menu-toggle"
           >
@@ -83,25 +80,18 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#1F2C4E] bg-[#0A1128] lg:hidden"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-[#E4E9F2] bg-white md:hidden"
             data-testid="mobile-menu"
           >
-            <div className="flex flex-col gap-1 px-5 py-6">
+            <div className="flex flex-col gap-1 px-5 py-5">
               {LINKS.map((l) => (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  className="font-display py-3 text-lg text-[#F8F9FA]"
-                >
+                <NavLink key={l.to} to={l.to} end={l.to === "/"} className="font-display py-3 text-lg font-medium text-[#0A2540]">
                   {l.label}
                 </NavLink>
               ))}
-              <Link
-                to="/quote"
-                className="mt-4 rounded-sm bg-[#C5A059] px-5 py-3 text-center font-display font-bold uppercase tracking-wider text-[#0A1128]"
-              >
-                Get a Quote
+              <Link to="/contact" className="mt-3 rounded-full bg-[#1D4ED8] px-5 py-3 text-center font-display font-semibold text-white">
+                Contact Us
               </Link>
             </div>
           </motion.nav>

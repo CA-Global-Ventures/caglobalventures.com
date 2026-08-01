@@ -3,84 +3,63 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0A1128;
-  --surface: #111A38;
-  --gold: #C5A059;
-  --gold-hover: #D4AF37;
-  --text: #F8F9FA;
-  --muted: #A0AABF;
-  --border: #1F2C4E;
+  --bg: #FFFFFF;
+  --surface: #F5F8FC;
+  --navy: #0A2540;
+  --navy-soft: #12345A;
+  --blue: #1D4ED8;
+  --blue-hover: #1E40AF;
+  --text: #0A2540;
+  --muted: #5B6B84;
+  --border: #E4E9F2;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) var(--bg);
-}
+html { scroll-behavior: auto; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-::selection {
-  background: var(--gold);
-  color: #0A1128;
-}
+::selection { background: var(--blue); color: #fff; }
 
-.font-display { font-family: "Cabinet Grotesk", sans-serif; }
-.font-editorial { font-family: "Cormorant Garamond", serif; }
+.font-display { font-family: "Cabinet Grotesk", "Satoshi", sans-serif; }
 .font-body { font-family: "Satoshi", sans-serif; }
 
-/* Grain overlay */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Hero line mask reveal */
-.line-mask { overflow: hidden; display: block; }
-
-/* Marquee gradient edges handled inline. Custom scrollbar */
-::-webkit-scrollbar { width: 9px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #EEF2F8; }
+::-webkit-scrollbar-thumb { background: #C7D2E3; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue); }
 
 @layer base {
   :root {
-    --background: 222 52% 10%;
-    --foreground: 210 20% 98%;
-    --card: 222 45% 14%;
-    --card-foreground: 210 20% 98%;
-    --popover: 222 52% 10%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 40 45% 56%;
-    --primary-foreground: 222 52% 10%;
-    --secondary: 222 40% 20%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 222 40% 20%;
-    --muted-foreground: 218 20% 68%;
-    --accent: 222 40% 20%;
-    --accent-foreground: 210 20% 98%;
+    --background: 0 0% 100%;
+    --foreground: 213 73% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 73% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 73% 15%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 40% 96%;
+    --secondary-foreground: 213 73% 15%;
+    --muted: 213 40% 96%;
+    --muted-foreground: 215 24% 44%;
+    --accent: 213 40% 96%;
+    --accent-foreground: 213 73% 15%;
     --destructive: 0 72% 51%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 223 42% 21%;
-    --input: 223 42% 21%;
-    --ring: 40 45% 56%;
-    --radius: 0.35rem;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 40% 92%;
+    --input: 216 40% 92%;
+    --ring: 224 76% 48%;
+    --radius: 0.75rem;
   }
 }
 
@@ -88,25 +67,21 @@ body {
   * { @apply border-border; }
 }
 
-.link-underline {
-  position: relative;
-}
+.link-underline { position: relative; }
 .link-underline::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: -3px;
-  width: 100%;
-  height: 1px;
-  background: var(--gold);
+  left: 0; bottom: -4px;
+  width: 100%; height: 2px;
+  background: var(--blue);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.link-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+.link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.card-shadow { box-shadow: 0 4px 24px -8px rgba(10, 37, 64, 0.10); }
+.card-shadow-hover { box-shadow: 0 20px 48px -16px rgba(10, 37, 64, 0.22); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
