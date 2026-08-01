@@ -6,7 +6,7 @@ export const COMPANY = {
   country: "Sweden",
   phone: "+46 793 368 095",
   phoneDigits: "46793368095",
-  email: "mr.chandanbn@gmail.com",
+  email: "info.caventuresab@gmail.com",
   address: {
     line1: "Erikshällsgatan",
     line2: "15146 Södertälje",
