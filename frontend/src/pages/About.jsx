@@ -10,8 +10,8 @@ export default function About() {
   return (
     <div data-testid="about-page">
       <PageMeta
-        title="About — CA Ventures"
-        description="CA Ventures is a newly launched venture based in Sweden with a vision to connect global markets through quality products and professional services."
+        title="About — CA Global Ventures"
+        description="CA Global Ventures is a newly launched venture based in Sweden with a vision to connect global markets through quality products and professional services."
       />
       <PageHero
         kicker="About Us"
@@ -33,7 +33,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="overflow-hidden rounded-3xl border border-[#E4E9F2] card-shadow">
-              <img src={IMG.hero} alt="A Nordic harbour representing CA Ventures' global outlook" className="h-full w-full object-cover" />
+              <img src={IMG.hero} alt="A Nordic harbour representing CA Global Ventures' global outlook" className="h-full w-full object-cover" />
             </div>
           </Reveal>
         </div>

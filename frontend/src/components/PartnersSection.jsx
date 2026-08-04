@@ -33,7 +33,7 @@ export default function PartnersSection() {
       .finally(() => setLoaded(true));
   }, []);
 
-  if (!loaded || partners.length === 0) return null; // hidden until partners exist
+  if (!loaded) return null; // section is always published once loaded
 
   return (
     <section className="border-t border-[#E4E9F2] bg-white" data-testid="partners-section">
@@ -48,6 +48,11 @@ export default function PartnersSection() {
           </p>
         </Reveal>
 
+        {partners.length === 0 ? (
+          <Reveal className="rounded-2xl border border-dashed border-[#E4E9F2] bg-[#F5F8FC] p-10 text-center" data-testid="partners-empty">
+            <p className="text-[#5B6B84]">We're currently building our network of global business partners. Check back soon.</p>
+          </Reveal>
+        ) : (
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {partners.map((p) => {
             const card = (
@@ -85,6 +90,7 @@ export default function PartnersSection() {
             );
           })}
         </Stagger>
+        )}
       </div>
     </section>
   );

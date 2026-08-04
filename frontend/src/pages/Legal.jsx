@@ -8,7 +8,7 @@ const SECTIONS = [
     id: "terms",
     title: "Terms & Conditions",
     body: [
-      "Welcome to CA Ventures AB. By using this website you agree to these terms. We are a newly established company based in Sweden, and the information on this site is provided in good faith to introduce our company and services.",
+      "Welcome to CA Global Ventures AB. By using this website you agree to these terms. We are a newly established company based in Sweden, and the information on this site is provided in good faith to introduce our company and services.",
       "Any enquiry submitted through this website does not create a binding contract. Services and arrangements are agreed separately in writing on a case-by-case basis.",
       "We may update these terms as our company grows. The latest version will always be available on this page.",
     ],
@@ -38,7 +38,7 @@ export default function Legal() {
 
   return (
     <div data-testid="legal-page">
-      <PageMeta title="Privacy & Terms — CA Ventures" description="Terms & Conditions, Privacy Policy, and Cookie Policy for CA Ventures — GDPR aligned." />
+      <PageMeta title="Privacy & Terms — CA Global Ventures" description="Terms & Conditions, Privacy Policy, and Cookie Policy for CA Global Ventures — GDPR aligned." />
       <PageHero kicker="Legal" title="Privacy & terms." subtitle="How we operate and how we protect your information." />
 
       <section className="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">

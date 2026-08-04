@@ -1,12 +1,12 @@
-// Central content for CA Ventures — a newly established company. Honest, no fabricated claims.
+// Central content for CA Global Ventures — a newly established company. Honest, no fabricated claims.
 
 export const COMPANY = {
-  name: "CA Ventures AB",
+  name: "CA Global Ventures AB",
   tagline: "Building Global Business Connections from Sweden",
   country: "Sweden",
   phone: "+46 793 368 095",
   phoneDigits: "46793368095",
-  email: "info.caventuresab@gmail.com",
+  email: "info.caglobalventures@gmail.com",
   address: {
     line1: "Erikshällsgatan",
     line2: "15146 Södertälje",
@@ -28,12 +28,12 @@ export const IMG = {
 
 export const HERO = {
   headline: "Building Global Business Connections from Sweden",
-  sub: "CA Ventures is a newly established company connecting businesses and customers through quality products and professional services. We are excited to begin our journey and look forward to building long-term relationships based on trust, transparency, and quality.",
+  sub: "CA Global Ventures is a newly established company connecting businesses and customers through quality products and professional services. We are excited to begin our journey and look forward to building long-term relationships based on trust, transparency, and quality.",
 };
 
 export const ABOUT = {
   intro:
-    "CA Ventures is a newly launched venture based in Sweden with a vision to connect global markets through quality products and professional services. While we are at the beginning of our journey, we are committed to professionalism, integrity, and delivering value to every customer.",
+    "CA Global Ventures is a newly launched venture based in Sweden with a vision to connect global markets through quality products and professional services. While we are at the beginning of our journey, we are committed to professionalism, integrity, and delivering value to every customer.",
 };
 
 export const SERVICES = [

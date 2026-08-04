@@ -20,8 +20,8 @@ export default function Contact() {
   return (
     <div data-testid="contact-page">
       <PageMeta
-        title="Contact — CA Ventures"
-        description="Contact CA Ventures in Södertälje, Sweden. Phone +46 793 368 095, email mr.chandanbn@gmail.com. Send us a message and we'll be in touch."
+        title="Contact — CA Global Ventures"
+        description="Contact CA Global Ventures in Södertälje, Sweden. Phone +46 793 368 095, email info.caglobalventures@gmail.com. Send us a message and we'll be in touch."
       />
       <PageHero
         kicker="Contact Us"
@@ -77,7 +77,7 @@ export default function Contact() {
 
             <div className="mt-5 overflow-hidden rounded-2xl border border-[#E4E9F2]" data-testid="contact-map">
               <iframe
-                title="CA Ventures location"
+                title="CA Global Ventures location"
                 width="100%"
                 height="260"
                 style={{ border: 0 }}

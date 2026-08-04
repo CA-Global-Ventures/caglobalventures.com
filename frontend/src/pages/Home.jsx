@@ -188,8 +188,8 @@ export default function Home() {
   return (
     <div data-testid="home-page">
       <PageMeta
-        title="CA Ventures — Building Global Business Connections from Sweden"
-        description="CA Ventures is a newly established Sweden-based company connecting businesses and customers through quality products and professional services. Contact us to start a conversation."
+        title="CA Global Ventures — Building Global Business Connections from Sweden"
+        description="CA Global Ventures is a newly established Sweden-based company connecting businesses and customers through quality products and professional services. Contact us to start a conversation."
       />
       <Hero />
       <ServicesPreview />

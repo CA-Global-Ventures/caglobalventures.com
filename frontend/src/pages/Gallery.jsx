@@ -21,8 +21,8 @@ export default function Gallery() {
   return (
     <div data-testid="gallery-page">
       <PageMeta
-        title="Gallery — CA Ventures AB"
-        description="A visual look at CA Ventures AB — product images and media from our work."
+        title="Gallery — CA Global Ventures AB"
+        description="A visual look at CA Global Ventures AB — product images and media from our work."
       />
       <PageHero
         kicker="Gallery"

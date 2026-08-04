@@ -43,7 +43,7 @@ function Unauthorized({ email, onLogout }) {
         </div>
         <h1 className="font-display mt-6 text-2xl font-bold text-[#0A2540]">Access restricted</h1>
         <p className="mt-2 text-sm text-[#5B6B84]">
-          You're signed in as <span className="font-semibold text-[#0A2540]">{email}</span>, but this area is limited to the CA Ventures AB administrator.
+          You're signed in as <span className="font-semibold text-[#0A2540]">{email}</span>, but this area is limited to the CA Global Ventures AB administrator.
         </p>
         <button onClick={onLogout} className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#E4E9F2] px-6 py-3 text-sm font-semibold text-[#5B6B84] hover:text-[#0A2540]" data-testid="logout-btn">
           <LogOut className="h-4 w-4" /> Sign out
@@ -212,14 +212,14 @@ export default function Admin() {
     );
   }
   if (!user) {
-    return <><PageMeta title="Admin — CA Ventures AB" description="Administrator area." /><LoginScreen /></>;
+    return <><PageMeta title="Admin — CA Global Ventures AB" description="Administrator area." /><LoginScreen /></>;
   }
   if (!user.is_admin) {
     return <Unauthorized email={user.email} onLogout={logout} />;
   }
   return (
     <>
-      <PageMeta title="Media Admin — CA Ventures AB" description="Administrator media management." />
+      <PageMeta title="Media Admin — CA Global Ventures AB" description="Administrator media management." />
       <Dashboard user={user} onLogout={logout} />
     </>
   );

@@ -11,8 +11,8 @@ export default function Services() {
   return (
     <div data-testid="services-page">
       <PageMeta
-        title="Services — CA Ventures"
-        description="CA Ventures offers Fish & Seafood Export (B2B), Project Management Services (B2B), and Digital & Consumer Services (B2C). Contact us to discuss your requirements."
+        title="Services — CA Global Ventures"
+        description="CA Global Ventures offers Fish & Seafood Export (B2B), Project Management Services (B2B), and Digital & Consumer Services (B2C). Contact us to discuss your requirements."
       />
       <PageHero
         kicker="Our Services"
