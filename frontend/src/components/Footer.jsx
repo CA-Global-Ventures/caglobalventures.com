@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-8">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1.3fr]">
           <div>
-            <span className="font-display text-xl font-bold text-white">CA Global Ventures AB</span>
+            <span className="font-display text-xl font-bold text-white">CA Global Ventures</span>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#A7B6CC]">
               A newly established company based in Sweden, building global business connections through quality products and professional services.
             </p>
@@ -48,7 +48,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-[#7E90AD] md:flex-row md:items-center md:justify-between">
-          <p>© 2026 CA Global Ventures AB. All Rights Reserved.</p>
+          <p>© 2026 CA Global Ventures. All Rights Reserved.</p>
           <div className="flex items-center gap-5">
             <Link to="/legal" className="transition-colors hover:text-white">Privacy & Terms</Link>
             <Link to="/admin" className="transition-colors hover:text-white">Admin</Link>
