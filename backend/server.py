@@ -9,6 +9,7 @@ import os
 import logging
 import uuid
 import requests
+import httpx
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
@@ -27,6 +28,70 @@ db = client[os.environ['DB_NAME']]
 
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', '').strip().lower()
 EMERGENT_KEY = os.environ.get('EMERGENT_LLM_KEY')
+
+# ---------- Email (Emergent managed Resend) ----------
+EMAIL_BASE_URL = "https://integrations.emergentagent.com"  # constant, do not read from env
+EMAIL_KEY = os.environ.get('EMERGENT_EMAIL_KEY')
+EMAIL_FROM_NAME = os.environ.get('EMAIL_FROM_NAME', 'CA Global Ventures')
+CONTACT_NOTIFY_EMAIL = os.environ.get('CONTACT_NOTIFY_EMAIL', 'info.caglobalventures@gmail.com')
+
+
+def _esc(v: str) -> str:
+    return (v or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+async def send_enquiry_email(payload) -> bool:
+    if not EMAIL_KEY:
+        logger.error("EMERGENT_EMAIL_KEY not configured; skipping email send")
+        return False
+    rows = [
+        ("Name", payload.name),
+        ("Email", payload.email),
+        ("Phone", payload.phone or "—"),
+        ("Company", payload.company or "—"),
+        ("Country", payload.country or "—"),
+        ("Service of interest", payload.inquiry_type),
+    ]
+    rows_html = "".join(
+        f'<tr><td style="padding:6px 12px;color:#5B6B84;font-weight:600;white-space:nowrap;">{_esc(k)}</td>'
+        f'<td style="padding:6px 12px;color:#0A2540;">{_esc(str(v))}</td></tr>'
+        for k, v in rows
+    )
+    html = f"""
+    <table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;background:#F5F8FC;padding:24px;">
+      <tr><td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #E4E9F2;border-radius:12px;overflow:hidden;">
+          <tr><td style="background:#0A2540;padding:20px 24px;color:#ffffff;font-size:18px;font-weight:bold;">New enquiry — CA Global Ventures</td></tr>
+          <tr><td style="padding:16px 12px;">
+            <table width="100%" cellpadding="0" cellspacing="0">{rows_html}</table>
+          </td></tr>
+          <tr><td style="padding:8px 24px 24px 24px;">
+            <div style="color:#5B6B84;font-weight:600;margin-bottom:6px;">Message</div>
+            <div style="color:#0A2540;line-height:1.6;white-space:pre-wrap;">{_esc(payload.message)}</div>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+    """
+    body = {
+        "to": [CONTACT_NOTIFY_EMAIL],
+        "subject": f"New enquiry ({payload.inquiry_type}) from {payload.name}",
+        "html": html,
+        "from_name": EMAIL_FROM_NAME,
+        "contact_email": payload.email,
+    }
+    try:
+        async with httpx.AsyncClient(timeout=30) as hc:
+            resp = await hc.post(
+                f"{EMAIL_BASE_URL}/api/v1/email/send",
+                headers={"X-Email-Key": EMAIL_KEY},
+                json=body,
+            )
+        resp.raise_for_status()
+        return True
+    except Exception as e:
+        logger.error(f"Enquiry email send failed: {e}")
+        return False
 
 # ---------- Object storage ----------
 STORAGE_URL = "https://integrations.emergentagent.com/objstore/api/v1/storage"
@@ -166,6 +231,7 @@ async def root():
 async def create_contact(payload: ContactCreate):
     obj = ContactMessage(**payload.model_dump())
     await db.contacts.insert_one(obj.model_dump())
+    await send_enquiry_email(payload)
     return obj
 
 

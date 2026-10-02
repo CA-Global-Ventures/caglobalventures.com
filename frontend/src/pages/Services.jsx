@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Fish, ClipboardList, Laptop } from "lucide-react";
+import { ArrowRight, Fish, ClipboardList, Laptop, Camera, Car } from "lucide-react";
 import PageMeta from "../components/PageMeta";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
 import { PageHero, Kicker, PrimaryButton } from "../components/ui-kit";
 import { SERVICES } from "../lib/data";
 
-const ICONS = { Fish, ClipboardList, Laptop };
+const ICONS = { Fish, ClipboardList, Laptop, Camera, Car };
 
 export default function Services() {
   return (
@@ -40,6 +40,26 @@ export default function Services() {
                     </div>
                     <h2 className="font-display text-2xl font-bold text-[#0A2540] md:text-3xl">{s.title}</h2>
                     <p className="max-w-lg leading-relaxed text-[#5B6B84]">{s.short}</p>
+                    {s.offerings && (
+                      <div className="mt-1 grid gap-3 border-t border-[#E4E9F2] pt-4" data-testid={`offerings-${s.slug}`}>
+                        {s.offerings.map((o) => {
+                          const OIcon = ICONS[o.icon];
+                          return (
+                            <div key={o.title} className="flex gap-3" data-testid={`offering-${o.title.toLowerCase().split(" ")[0]}`}>
+                              {OIcon && (
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF0FE] text-[#1D4ED8]">
+                                  <OIcon className="h-4 w-4" strokeWidth={1.7} />
+                                </div>
+                              )}
+                              <div>
+                                <div className="font-display text-sm font-bold text-[#0A2540]">{o.title}</div>
+                                <p className="text-sm leading-relaxed text-[#5B6B84]">{o.desc}</p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                     <p className="font-display text-sm font-semibold text-[#0A2540]">{s.cta}</p>
                     <Link to="/contact" className="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
                       Contact us <ArrowRight className="h-4 w-4" />

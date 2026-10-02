@@ -33,9 +33,8 @@ export default function Navbar() {
       data-testid="navbar"
     >
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 md:px-8">
-        <Link to="/" className="flex items-baseline gap-0.5" data-testid="logo-link">
-          <span className="font-display text-xl font-bold tracking-tight text-[#0A2540]">CA Global Ventures</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+        <Link to="/" className="flex items-center" data-testid="logo-link">
+          <img src="/logo.png" alt="CA Global Ventures" className="h-10 w-auto md:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-9 md:flex">

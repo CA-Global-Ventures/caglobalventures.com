@@ -4,12 +4,12 @@ export const COMPANY = {
   name: "CA Global Ventures",
   tagline: "Building Global Business Connections from Sweden",
   country: "Sweden",
-  phone: "+46 793 368 095",
-  phoneDigits: "46793368095",
+  phone: "+46793325345",
+  phoneDigits: "46793325345",
   email: "info.caglobalventures@gmail.com",
   address: {
     line1: "Erikshällsgatan",
-    line2: "15146 Södertälje",
+    line2: "151 46 Södertälje",
     line3: "Sweden",
   },
   socials: {
@@ -63,6 +63,18 @@ export const SERVICES = [
     short: "Offering digital solutions and customer-focused services for individuals and small businesses.",
     image: IMG.digital,
     cta: "Contact us to discuss your requirements.",
+    offerings: [
+      {
+        icon: "Camera",
+        title: "Photography",
+        desc: "Customised Plan for Photography, Professional Portrait and Editing. Contact for more details and book your slots.",
+      },
+      {
+        icon: "Car",
+        title: "Private Driving Instruction",
+        desc: "Customised Private Driving Instruction Course. Contact for more details and book your slots.",
+      },
+    ],
   },
 ];
 
