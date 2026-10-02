@@ -1,6 +1,6 @@
 from fastapi import (
     FastAPI, APIRouter, HTTPException, UploadFile, File, Form,
-    Request, Response, Header, Query, Depends,
+    Request, Response, Header, Query, Depends, BackgroundTasks,
 )
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
@@ -228,10 +228,10 @@ async def root():
 
 
 @api_router.post("/contact", response_model=ContactMessage)
-async def create_contact(payload: ContactCreate):
+async def create_contact(payload: ContactCreate, background_tasks: BackgroundTasks):
     obj = ContactMessage(**payload.model_dump())
     await db.contacts.insert_one(obj.model_dump())
-    await send_enquiry_email(payload)
+    background_tasks.add_task(send_enquiry_email, payload)
     return obj
 
 
