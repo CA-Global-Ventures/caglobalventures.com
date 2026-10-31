@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Instagram, Facebook, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { COMPANY } from "../lib/data";
+import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   return (
@@ -14,26 +15,15 @@ export default function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#A7B6CC]">
               A newly established company based in Sweden, building global business connections through quality products and professional services.
             </p>
-            <div className="mt-6 flex gap-3">
-              {[["linkedin", Linkedin], ["instagram", Instagram], ["facebook", Facebook]].map(([k, Icon]) => (
-                <a
-                  key={k}
-                  href={COMPANY.socials[k]}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#A7B6CC] transition-colors duration-300 hover:border-white hover:text-white"
-                  data-testid={`social-${k}`}
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+            <div className="mt-6">
+              <SocialLinks variant="dark" />
             </div>
           </div>
 
           <div>
             <h4 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">Explore</h4>
             <ul className="mt-5 space-y-3 text-sm text-[#A7B6CC]">
-              {[["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
+              {[["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/partners", "Partners"], ["/gallery", "Gallery"], ["/contact", "Contact"]].map(([to, l]) => (
                 <li key={to}><Link to={to} className="transition-colors hover:text-white">{l}</Link></li>
               ))}
             </ul>

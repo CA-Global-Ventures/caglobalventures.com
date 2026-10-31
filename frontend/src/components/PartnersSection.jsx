@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Building2, Star } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-import { Kicker } from "./ui-kit";
+import { Kicker, PrimaryButton } from "./ui-kit";
 import { listPartners, fileUrl } from "../lib/api";
 
 function Logo({ partner }) {
@@ -49,8 +49,9 @@ export default function PartnersSection() {
         </Reveal>
 
         {partners.length === 0 ? (
-          <Reveal className="rounded-2xl border border-dashed border-[#E4E9F2] bg-[#F5F8FC] p-10 text-center" data-testid="partners-empty">
-            <p className="text-[#5B6B84]">We're currently building our network of global business partners. Check back soon.</p>
+          <Reveal className="flex flex-col items-start gap-5 rounded-2xl border border-dashed border-[#E4E9F2] bg-[#F5F8FC] p-10" data-testid="partners-empty">
+            <p className="max-w-2xl text-[#5B6B84]">We are building a network of trusted partners across Europe and Asia. Interested in working with us? Get in touch.</p>
+            <PrimaryButton to="/contact" data-testid="become-partner-btn">Become a Partner</PrimaryButton>
           </Reveal>
         ) : (
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

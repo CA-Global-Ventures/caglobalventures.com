@@ -2,16 +2,16 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight, ArrowUpRight, Fish, ClipboardList, Laptop,
+  ArrowRight, ArrowUpRight, Fish, CalendarHeart, Car,
   HeartHandshake, MessageSquare, BadgeCheck, Handshake, Globe, LifeBuoy, Target, Compass,
 } from "lucide-react";
 import PageMeta from "../components/PageMeta";
 import PartnersSection from "../components/PartnersSection";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
 import { Kicker, PrimaryButton, SecondaryButton } from "../components/ui-kit";
-import { COMPANY, HERO, SERVICES, WHY, VISION, MISSION, IMG } from "../lib/data";
+import { COMPANY, HERO, SERVICE_CATEGORIES, WHY, VISION, MISSION, IMG } from "../lib/data";
 
-const ICONS = { Fish, ClipboardList, Laptop, HeartHandshake, MessageSquare, BadgeCheck, Handshake, Globe, LifeBuoy };
+const ICONS = { Fish, CalendarHeart, Car, HeartHandshake, MessageSquare, BadgeCheck, Handshake, Globe, LifeBuoy };
 
 function Hero() {
   const ref = useRef(null);
@@ -47,8 +47,8 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.34 }}
             className="mt-9 flex flex-wrap gap-4"
           >
-            <PrimaryButton to="/contact" data-testid="hero-contact-btn">Contact Us <ArrowRight className="h-4 w-4" /></PrimaryButton>
-            <SecondaryButton to="/contact" data-testid="hero-consult-btn">Get a Free Consultation</SecondaryButton>
+            <PrimaryButton to="/contact" data-testid="hero-contact-btn">Request a Quote <ArrowRight className="h-4 w-4" /></PrimaryButton>
+            <SecondaryButton to="/contact" data-testid="hero-consult-btn">Book a Consultation</SecondaryButton>
           </motion.div>
         </div>
 
@@ -86,21 +86,21 @@ function ServicesPreview() {
       </Reveal>
 
       <Stagger className="grid gap-6 md:grid-cols-3">
-        {SERVICES.map((s) => {
-          const Icon = ICONS[s.icon];
+        {SERVICE_CATEGORIES.map((cat) => {
+          const Icon = ICONS[cat.tiles[0].icon];
           return (
-            <StaggerItem key={s.slug}>
-              <div className="group flex h-full flex-col rounded-2xl border border-[#E4E9F2] bg-white p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 card-shadow hover:card-shadow-hover" data-testid={`service-card-${s.slug}`}>
+            <StaggerItem key={cat.id}>
+              <Link to="/services" className="group flex h-full flex-col rounded-2xl border border-[#E4E9F2] bg-white p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 card-shadow hover:card-shadow-hover" data-testid={`service-card-${cat.id}`}>
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF0FE] text-[#1D4ED8] transition-colors duration-300 group-hover:bg-[#1D4ED8] group-hover:text-white">
-                  <Icon className="h-6 w-6" strokeWidth={1.7} />
+                  {Icon && <Icon className="h-6 w-6" strokeWidth={1.7} />}
                 </div>
-                <span className="mt-5 text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">{s.audience}</span>
-                <h3 className="font-display mt-2 text-xl font-bold text-[#0A2540]">{s.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5B6B84]">{s.short}</p>
-                <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
-                  Contact us to discuss <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
+                <span className="mt-5 text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">{cat.audience}</span>
+                <h3 className="font-display mt-2 text-xl font-bold text-[#0A2540]">{cat.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5B6B84]">{cat.intro}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8]">
+                  Explore <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </Link>
             </StaggerItem>
           );
         })}
@@ -116,7 +116,7 @@ function WhyChoose() {
         <Reveal className="mb-12">
           <Kicker>Why choose us</Kicker>
           <h2 className="font-display mt-4 max-w-2xl text-3xl font-bold tracking-tight text-[#0A2540] md:text-4xl">
-            A fresh start, built on the right principles.
+            Built on Trust. Driven by Quality.
           </h2>
         </Reveal>
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -189,7 +189,7 @@ export default function Home() {
     <div data-testid="home-page">
       <PageMeta
         title="CA Global Ventures — Building Global Business Connections from Sweden"
-        description="CA Global Ventures is a newly established Sweden-based company connecting businesses and customers through quality products and professional services. Contact us to start a conversation."
+        description="A Sweden-based company offering import and export, project management, and digital and customer services."
       />
       <Hero />
       <ServicesPreview />

@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import SocialLinks from "./SocialLinks";
 
 const LINKS = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/gallery", label: "Gallery" },
+  { to: "/partners", label: "Partners" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -56,6 +57,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <SocialLinks variant="light" className="hidden lg:flex" />
           <Link
             to="/contact"
             className="hidden rounded-full bg-[#1D4ED8] px-5 py-2.5 font-display text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#1E40AF] active:scale-[0.97] sm:inline-block"
@@ -93,6 +95,7 @@ export default function Navbar() {
               <Link to="/contact" className="mt-3 rounded-full bg-[#1D4ED8] px-5 py-3 text-center font-display font-semibold text-white">
                 Contact Us
               </Link>
+              <SocialLinks variant="light" className="mt-4" />
             </div>
           </motion.nav>
         )}

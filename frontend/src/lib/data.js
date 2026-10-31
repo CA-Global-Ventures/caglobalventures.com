@@ -13,9 +13,9 @@ export const COMPANY = {
     line3: "Sweden",
   },
   socials: {
-    linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/ca_global_ventures",
+    facebook: "https://www.facebook.com/share/1APGkifm43/?mibextid=wwXIfr",
+    linkedin: "", // Coming soon — link to be added later
   },
 };
 
@@ -27,8 +27,8 @@ export const IMG = {
 };
 
 export const HERO = {
-  headline: "Building Global Business Connections from Sweden",
-  sub: "CA Global Ventures is a newly established company connecting businesses and customers through quality products and professional services. We are excited to begin our journey and look forward to building long-term relationships based on trust, transparency, and quality.",
+  headline: "Connecting Businesses and Customers Across Borders",
+  sub: "A Sweden-based company offering trade, project management and customer services, built on trust, transparency and quality.",
 };
 
 export const ABOUT = {
@@ -36,43 +36,76 @@ export const ABOUT = {
     "CA Global Ventures is a newly launched venture based in Sweden with a vision to connect global markets through quality products and professional services. While we are at the beginning of our journey, we are committed to professionalism, integrity, and delivering value to every customer.",
 };
 
-export const SERVICES = [
+export const SERVICE_CATEGORIES = [
   {
-    slug: "fish-seafood-export",
-    icon: "Fish",
-    title: "Fish & Seafood Export",
+    id: "import-export",
+    title: "Import & Export",
     audience: "B2B",
-    short: "Helping international buyers source seafood products from India through trusted partnerships.",
-    image: IMG.seafood,
-    cta: "Contact us to discuss your requirements.",
-  },
-  {
-    slug: "project-management",
-    icon: "ClipboardList",
-    title: "Project Management Services",
-    audience: "B2B",
-    short: "Providing project coordination, planning, and consulting support for businesses and consultancies.",
-    image: IMG.project,
-    cta: "Contact us to discuss your requirements.",
-  },
-  {
-    slug: "digital-consumer-services",
-    icon: "Laptop",
-    title: "Digital & Consumer Services",
-    audience: "B2C",
-    short: "Offering digital solutions and customer-focused services for individuals and small businesses.",
-    image: IMG.digital,
-    cta: "Contact us to discuss your requirements.",
-    offerings: [
+    intro:
+      "Connecting European buyers with reliable suppliers, starting with fish and seafood. We introduce, coordinate and support each trade from first enquiry to delivery.",
+    button: { label: "Request a Quote", to: "/contact" },
+    tiles: [
       {
-        icon: "Camera",
-        title: "Photography",
-        desc: "Customised Plan for Photography, Professional Portrait and Editing. Contact for more details and book your slots.",
+        icon: "Fish",
+        title: "Fish & Seafood Trade",
+        line: "Reliable sourcing and coordination, from first enquiry to delivery.",
+      },
+    ],
+  },
+  {
+    id: "project-management",
+    title: "Project Management Services",
+    audience: "B2B & B2C",
+    intro:
+      "Structured planning and hands-on coordination for events, communities and business projects, delivered on time and with care.",
+    button: { label: "Book a Consultation", to: "/contact" },
+    tiles: [
+      {
+        icon: "CalendarHeart",
+        title: "Event Management",
+        line: "Memorable events, planned and delivered around your needs.",
+        detail: {
+          type: "chips",
+          items: ["Weddings", "Birthdays", "Cultural Events", "Corporate Events", "Cricket Tournaments & Sports Events", "Custom Events"],
+          note: "Have something else in mind? Contact us.",
+        },
       },
       {
+        icon: "Users",
+        title: "Fan Club Management",
+        line: "Active, engaged supporter communities, built and managed for you.",
+        detail: {
+          type: "list",
+          items: ["Membership Management", "Fan Engagement & Communication", "Match-Day Meetups", "Social Media & Community Management"],
+        },
+      },
+      {
+        icon: "Briefcase",
+        title: "Project Management Consulting",
+        line: "Proven expertise to deliver projects on time, in scope and on budget.",
+        detail: {
+          type: "list",
+          items: ["Project Planning & Execution", "Stakeholder Management & Reporting", "Scrum Facilitation & Process Improvement", "Resource & Risk Management"],
+        },
+      },
+    ],
+  },
+  {
+    id: "digital-customer",
+    title: "Digital & Customer Services",
+    audience: "B2C",
+    intro: "Personal, professional services for individuals and small businesses.",
+    button: { label: "Book a Consultation", to: "/contact" },
+    tiles: [
+      {
         icon: "Car",
-        title: "Private Driving Instruction",
-        desc: "Customised Private Driving Instruction Course. Contact for more details and book your slots.",
+        title: "Private Driving Courses",
+        line: "Personalised driving lessons, tailored to your pace and goals.",
+      },
+      {
+        icon: "Camera",
+        title: "Photography Services",
+        line: "Professional photography for individuals, events and businesses.",
       },
     ],
   },
@@ -94,8 +127,8 @@ export const MISSION =
   "To provide dependable business solutions while growing together with our customers and partners.";
 
 export const INQUIRY_TYPES = [
-  "Fish & Seafood Export",
+  "Import & Export",
   "Project Management",
-  "Digital & Consumer Services",
+  "Digital & Customer Services",
   "General Inquiry",
 ];
