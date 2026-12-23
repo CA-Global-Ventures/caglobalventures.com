@@ -16,3 +16,4 @@ Cloudflare Workers Free configuration:
 Your public site uses the Workers URL. Visit /admin for password-protected editing of main text, partners, gallery, documents and viewing enquiry records. Operational data starts empty; old Emergent data requires separate migration. Enquiries are stored rather than emailed automatically.
 
 To make source-code changes, extract the archive, edit the contents, run npm ci / npm run build within frontend, then re-zip the folder and replace the archive in this branch. Normal website edits are performed directly in /admin.
+Cloudflare production deployment initiated.
