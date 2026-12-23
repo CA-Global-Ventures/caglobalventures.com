@@ -1,0 +1,27 @@
+{
+  "name": "ca-global-ventures",
+  "main": "./.ca-deploy/frontend/worker/index.mjs",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./.ca-deploy/frontend/build",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/sitemap.xml"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ca-global-ventures-db"
+    }
+  ],
+  "vars": {
+    "ADMIN_EMAIL": "info.caglobalventures@gmail.com"
+  },
+  "observability": {
+    "enabled": false
+  }
+}
