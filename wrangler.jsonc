@@ -1,6 +1,6 @@
 {
   "name": "ca-global-ventures",
-  "main": "./.ca-deploy/frontend/worker/index.mjs",
+  "main": "./worker-email.mjs",
   "compatibility_date": "2026-12-23",
   "assets": {
     "directory": "./.ca-deploy/frontend/build",
@@ -23,5 +23,14 @@
   },
   "observability": {
     "enabled": false
-  }
+  },
+  "send_email": [
+    {
+      "name": "ENQUIRY_EMAIL",
+      "destination_address": "info.caglobalventures@gmail.com",
+      "allowed_sender_addresses": [
+        "enquiries@caglobalventures.com"
+      ]
+    }
+  ]
 }
